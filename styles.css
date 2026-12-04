@@ -376,11 +376,12 @@ section { position: relative; overflow: hidden; }
 .tags li { padding: 6px 14px; border-radius: 999px; background: var(--soft); font-weight: 500; font-size: 14px; color: #3a4560; white-space: nowrap; }
 
 /* ---------- 02-3 Service ---------- */
-/* 웨이브는 --reveal 지점까지만 보입니다. 기본값 140%는 전부 보이는 상태라 모션이 꺼져 있어도 그대로 보입니다. */
+/* 웨이브는 --reveal 지점까지만 보입니다. 경계를 60% 폭으로 넓게 풀어 그라데이션처럼 스르륵 드러납니다.
+   기본값 160%는 전부 보이는 상태라 모션이 꺼져 있어도 그대로 보입니다. */
 .service-wave {
-  --reveal: 140%;
-  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 40%), transparent var(--reveal));
-  mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 40%), transparent var(--reveal));
+  --reveal: 160%;
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 60%), transparent var(--reveal));
+  mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 60%), transparent var(--reveal));
 }
 .service { height: 781px; background: linear-gradient(148.6deg, #2f6bff 0%, #2fa0e8 60%, #3ee6c1 100%); color: #fff; }
 .service-content { position: absolute; left: 321px; top: 123px; width: 473px; height: 527px; }

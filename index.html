@@ -551,7 +551,27 @@
 <!-- 02-3 Service -->
 <section class="service" aria-labelledby="service-title">
   <div class="frame">
-    <img class="deco service-wave" src="assets/service-wave.svg" alt="" style="left:1024px;top:-317px;width:1213px;height:1283px">
+    <!-- 뒤 배경 LangON BI 웨이브: 층(위 띠·가운데·아래 띠)마다 움직이도록 인라인 SVG로 넣었습니다 (원본: assets/service-wave.svg).
+         움직일 때 마스크에 잘리지 않도록 사방 80px 여유를 두었습니다 (좌표·크기는 원본과 같음) -->
+    <svg class="deco service-wave" aria-hidden="true" focusable="false" viewBox="-80 -80 1373.04 1443.21" preserveAspectRatio="none" overflow="visible" fill="none" style="left:944px;top:-397px;width:1373px;height:1443px">
+      <defs>
+        <linearGradient id="wave-grad-top" x1="-80.6555" y1="602.875" x2="1260.33" y2="246.914" gradientUnits="userSpaceOnUse">
+          <stop stop-color="white"/>
+          <stop offset="0.3" stop-color="white" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="white" stop-opacity="0.3"/>
+        </linearGradient>
+        <linearGradient id="wave-grad-bottom" x1="59.2627" y1="1212.9" x2="1121.8" y2="942.244" gradientUnits="userSpaceOnUse">
+          <stop stop-color="white" stop-opacity="0.3"/>
+          <stop offset="0.6" stop-color="white" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="white"/>
+        </linearGradient>
+      </defs>
+      <g class="wave-body" opacity="0.75">
+        <g class="wave-layer"><path class="wave-part" d="M897.891 7.03061L258.072 145.885C131.477 174.008 28.8321 277.709 4.8817 414.806C-25.9117 597.602 92.1297 771.61 270.047 803.248L398.353 829.613C246.097 681.97 324.791 676.697 735.37 588.814L1007.38 529.054C1147.66 499.174 1236.62 356.804 1207.54 212.676C1180.16 86.125 1072.39 0 952.634 0C935.527 0 916.709 3.5153 897.891 7.03061Z" fill="url(#wave-grad-top)"/></g>
+        <g class="wave-layer"><path class="wave-part" d="M969.688 661.064L735.316 589C324.737 676.883 85.2325 724.339 398.299 829.799L523.183 856.163C894.415 810.464 1145.89 778.827 969.688 661.064Z" fill="white"/></g>
+        <g class="wave-layer"><path class="wave-part" d="M444.181 863.13L137.957 929.921C54.1304 947.498 1.09724 1033.62 18.2047 1119.75C37.0229 1205.87 119.139 1262.12 202.965 1242.78L625.52 1151.39L936.876 1283.21L894.107 1093.38L976.223 1074.05C1054.92 1056.47 1119.93 993.197 1135.32 905.314C1154.14 791.066 1080.58 682.092 969.38 661C1095.98 755.913 883.843 766.459 444.181 863.13Z" fill="url(#wave-grad-bottom)"/></g>
+      </g>
+    </svg>
     <div class="service-content">
       <div class="logo-white">
         <img src="assets/service-logo-symbol.svg" alt="" width="47" height="47">

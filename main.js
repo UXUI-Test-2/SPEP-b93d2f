@@ -570,16 +570,48 @@
     return () => clone.remove();
   }
 
-  // 10) Service: 뒤의 큰 웨이브가 아래에서 위로 그라데이션처럼 서서히 드러나고, 글자는 은은하게 나타납니다.
+  // 10) Service: 뒤 배경의 LangON BI(웨이브)가 주인공입니다. 앞 로고와 글자는 은은하게만 나타납니다.
+  //   - 등장: 아래 띠 → 가운데 → 위 띠 순서로 텐션 있게 튀어 올라오며, 아래에서 위로 그라데이션처럼 드러납니다.
+  //   - 일렁임: 자리 잡은 뒤 띠 안의 그라데이션이 한 방향 2초씩 오갑니다.
   function setupService() {
-    const wave = $('.service-wave');
-    const items = $$('.service-content > *');
-    // styles.css의 마스크가 --reveal 지점까지만 웨이브를 보여 줍니다 (0% = 안 보임, 140% = 전부 보임).
+    const section = $('.service');
+    const wave = $('.service-wave', section);
+    const body = $('.wave-body', wave);
+    const grads = [$('#wave-grad-top', wave), $('#wave-grad-bottom', wave)];
+    const items = $$('.service-content > *', section);
+    const GRADIENT_SHIFT = [{ x: 420, y: -110 }, { x: -380, y: 95 }];
+
+    // 그라데이션의 원래 좌표를 기억해 두었다가, 섹션을 벗어나면 되돌립니다.
+    const gradBase = grads.map((g) => Object.fromEntries(['x1', 'y1', 'x2', 'y2'].map((k) => [k, parseFloat(g.getAttribute(k))])));
+
+    let flows = [];
+    // 그라데이션: 띠마다 반대 방향으로 오가서 빛이 엇갈리며 흐릅니다.
+    const startFlows = () => {
+      flows = grads.map((g, i) => {
+        const base = gradBase[i];
+        const d = GRADIENT_SHIFT[i];
+        return gsap.fromTo(g,
+          { attr: { ...base } },
+          { attr: { x1: base.x1 + d.x, y1: base.y1 + d.y, x2: base.x2 + d.x, y2: base.y2 + d.y }, duration: 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      });
+    };
+
     const tl = gsap.timeline();
-    // 마지막 섹션은 끝까지 스크롤하는 동안 이미 보이므로, 들어오자마자 시작해 빠르게 나타납니다.
-    tl.fromTo(wave, { '--reveal': '0%' }, { '--reveal': '140%', duration: 1.4, ease: 'power2.out' }, 0)
-      .fromTo(items, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.1 }, 0.1);
-    addScene($('.service'), tl, { early: true });
+    // 웨이브: 아래에서 위로 그라데이션처럼 스르륵 드러나면서(마스크), 한 덩어리로 살짝 튕기며 올라와 자리 잡습니다.
+    // 세 조각이 하나로 이어진 띠라서, 조각마다 따로 움직이면 이음새가 벌어져 보이므로 전체를 함께 움직입니다.
+    tl.fromTo(wave, { '--reveal': '0%' }, { '--reveal': '160%', duration: 1.8, ease: 'power1.inOut' }, 0)
+      .fromTo(body, { y: 150 }, { y: 0, duration: 1.5, ease: 'back.out(1.8)' }, 0)
+      // 앞 로고와 글자는 원래처럼 은은하게만 나타납니다.
+      .fromTo(items, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.1 }, 0.1)
+      .add(startFlows, 1.2);
+    addScene(section, tl, {
+      early: true,
+      onReset: () => {
+        flows.forEach((t) => t.kill());
+        flows = [];
+        grads.forEach((g, i) => gsap.set(g, { attr: gradBase[i] }));
+      },
+    });
   }
 
   const mm = gsap.matchMedia();
