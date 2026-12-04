@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 1920 기준 데스크톱 시안이라, 좁은 화면에서는 전체 레이아웃을 축소해서 보여줍니다 -->
+  <meta name="viewport" content="width=1440">
+  <title>LangON · 말이 되는 영어</title>
+  <meta name="description" content="알고 있는 영어를, 쓸 수 있는 영어로. AI 스피킹 코치 LangON 소개 페이지 시안">
+  <!-- 팀 내부 공유용 시안: 검색엔진에 수집되지 않도록 합니다 -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="assets/logo-symbol.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 1920 시안을 화면 폭에 맞춰 통째로 축소합니다 (1920 이상은 원래 크기).
+    (function () {
+      var DESIGN_WIDTH = 1920;
+      function fit() {
+        var w = document.documentElement.clientWidth || window.innerWidth;
+        document.documentElement.style.setProperty('--fit', Math.min(1, w / DESIGN_WIDTH));
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      document.addEventListener('DOMContentLoaded', fit);
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+<!-- GNB -->
+<header class="gnb" id="gnb">
+  <div class="gnb-inner">
+    <div class="gnb-left">
+      <a class="logo" href="#top" aria-label="LangON 홈">
+        <img src="assets/logo-symbol.svg" alt="" width="30" height="30" class="logo-symbol">
+        <img src="assets/logo-wordmark.svg" alt="LangON" width="145" height="37" class="logo-wordmark">
+      </a>
+      <nav class="gnb-nav" aria-label="주요 메뉴">
+        <a href="#how">서비스 소개 <span class="caret" aria-hidden="true">⌄</span></a>
+        <a href="#domain">비즈니스/제휴 <span class="caret" aria-hidden="true">⌄</span></a>
+      </nav>
+    </div>
+    <div class="gnb-right">
+      <a href="#" class="gnb-login">로그인</a>
+      <a href="#" class="btn btn-gnb">플랜 시작하기</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="frame">
+    <img class="deco" src="assets/hero-ellipse-1.svg" alt="" width="700" height="700" style="left:-200px;top:500px">
+    <img class="deco" src="assets/hero-ellipse-2.svg" alt="" width="700" height="700" style="left:1400px;top:-260px">
+
+    <div class="phone-wrap hero-back" style="left:1208px;top:150px;width:477px;height:682px">
+      <div class="phone phone-lg" style="transform:rotate(18deg)">
+        <span class="island" style="left:100px;top:14px"></span>
+        <p class="abs en t-bold" style="left:26px;top:68px;font-size:30px">hello,</p>
+        <p class="abs en t-bold" style="left:26px;top:110px;font-size:18px;line-height:1.3;color:var(--caption)">Tune your<br>English today</p>
+        <span class="abs mission-card" style="left:26px;top:188px"></span>
+        <p class="abs t-bold" style="left:44px;top:206px;font-size:16px;color:#fff">오늘의 미션 3개</p>
+        <p class="abs en t-bold" style="left:44px;top:288px;font-size:32px;color:#fff">2 / 3</p>
+        <span class="abs" style="left:26px;top:358px;width:244px;height:64px;border-radius:16px;background:var(--soft)"></span>
+        <p class="abs t-semi" style="left:42px;top:380px;font-size:14px">Business · 첫 미팅 인사</p>
+      </div>
+    </div>
+
+    <div class="phone-wrap hero-front" style="left:1060px;top:208px;width:383px;height:656px">
+      <div class="phone phone-lg" style="transform:rotate(-8deg)">
+        <span class="island" style="left:100px;top:14px"></span>
+        <p class="abs chip-task" style="left:18px;top:62px">TASK · 회의 일정 변경 제안하기</p>
+        <p class="abs bubble-sm" style="left:18px;top:138px">When works for everyone?</p>
+        <p class="abs bubble-sm is-me" style="left:58px;top:204px">How about Friday at 3?</p>
+        <div class="abs feedback" style="left:18px;top:270px">
+          <p class="feedback-title">✓ 자연스러운 표현이에요</p>
+          <p class="feedback-desc">“How about…”로 부드럽게<br>제안했어요.</p>
+        </div>
+        <img class="abs" src="assets/hero-mic-bg.svg" alt="" width="80" height="80" style="left:108px;top:498px">
+        <img class="abs" src="assets/hero-mic.svg" alt="" width="32" height="32" style="left:132px;top:522px">
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-headline">
+        <p class="eyebrow en" data-hero>AI SPEAKING COACH</p>
+        <h1 id="hero-title" class="hero-title" data-hero>알고 있는 영어를,<br>쓸 수 있는 영어로.</h1>
+      </div>
+      <div class="hero-body">
+        <p class="hero-desc" data-hero>아는 단어는 많은데 막상 무슨 말을 해야 할지 고민되나요?<br>상황에 맞는 한 마디부터 자유로운 대화까지<br>LangON에서 말이 되는 영어를 경험해 보세요.</p>
+        <div class="hero-buttons" data-hero>
+          <a href="#how" class="btn btn-primary">바로 시작하기 <span aria-hidden="true">→</span></a>
+          <a href="#" class="btn btn-glass">App Store · Google Play</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 Pain point -->
+<section class="pain" aria-labelledby="pain-title">
+  <div class="frame">
+    <header class="pain-header" data-reveal>
+      <p class="eyebrow en">WHY IT’S HARD</p>
+      <h2 id="pain-title" class="pain-title">분명 알고 있는데,<br>왜 입에선 안 나올까요?</h2>
+      <p class="pain-desc">배운 영어는 많은데, 실제 대화는 여전히 쉽지 않아요.</p>
+    </header>
+    <div class="pain-cards">
+      <article class="pain-card" data-reveal>
+        <img class="pain-bubble" src="assets/bubble-1.svg" alt="" style="left:-18px;top:14px;width:388px;height:235px">
+        <p class="pain-quote en grad-text">“um…”<br>“뭐였더라…”</p>
+        <div class="pain-text">
+          <span class="pain-rule"></span>
+          <h3>갑작스러운 질문에</h3>
+          <p>익숙한 표현도 떠오르지 않고.</p>
+        </div>
+      </article>
+      <article class="pain-card" data-reveal>
+        <img class="pain-bubble" src="assets/bubble-2.svg" alt="" style="left:-18px;top:14px;width:335px;height:235px">
+        <p class="pain-quote en grad-text">“I think…<br>Maybe…”</p>
+        <div class="pain-text">
+          <span class="pain-rule"></span>
+          <h3>머릿속에서 문장을 고치다</h3>
+          <p>대화의 타이밍을 놓치고.</p>
+        </div>
+      </article>
+      <article class="pain-card" data-reveal>
+        <img class="pain-bubble" src="assets/bubble-3.svg" alt="" style="left:-18px;top:14px;width:292px;height:235px">
+        <p class="pain-quote grad-text" style="font-weight:800">“언제<br>써보지?”</p>
+        <div class="pain-text">
+          <span class="pain-rule"></span>
+          <h3>새로운 표현을 배워도</h3>
+          <p>실제로 써볼 기회는 많지 않죠.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 How it works -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="frame">
+    <header class="how-header" data-reveal>
+      <p class="how-label en" aria-hidden="true">HOW IT<br>WORKS</p>
+      <div class="how-header-right">
+        <h2 id="how-title" class="how-title">아는 영어를 꺼내는 순간<br>진짜 영어가 시작돼요</h2>
+        <p class="how-desc">다양한 대화 속에서 어떤 말을 할지 먼저 떠올려 보세요. 직접 말하고<br>핵심표현을 익히며, 실전에서 자연스럽게 말하는 감각을 키워보세요.</p>
+      </div>
+    </header>
+
+    <ol class="how-steps">
+      <li class="how-step" data-reveal>
+        <div class="step-visual">
+          <div class="phone phone-md">
+            <span class="island is-dark" style="left:80px;top:14px"></span>
+            <p class="abs en t-bold" style="left:18px;top:58px;font-size:11px;letter-spacing:1.54px;color:var(--sky-text)">TASK</p>
+            <p class="abs t-bold" style="left:18px;top:78px;font-size:17px;line-height:1.4;color:#222">이 상황에서<br>뭐라고 말할까요?</p>
+            <span class="abs" style="left:18px;top:138px;width:220px;height:90px;border-radius:16px;background:#f6f7f8"></span>
+            <p class="abs t-semi" style="left:34px;top:174px;font-size:13px;color:var(--caption)">💭 먼저 떠올려 보세요</p>
+            <img class="abs" src="assets/how-mic-bg.svg" alt="" width="70" height="70" style="left:93px;top:298px">
+            <img class="abs" src="assets/how-mic.svg" alt="" width="28" height="28" style="left:114px;top:319px">
+          </div>
+        </div>
+        <div class="step-text">
+          <h3 class="step-title" style="gap:12px"><span class="en">01</span>준비하기</h3>
+          <p>상황에 맞는 영어를 스스로 먼저 떠올려요.</p>
+        </div>
+      </li>
+      <li class="how-step" data-reveal>
+        <div class="step-visual is-grad">
+          <div class="phone phone-md">
+            <span class="island is-dark" style="left:80px;top:14px"></span>
+            <div class="abs word-card is-active" style="left:18px;top:62px"><b class="en">reschedule</b><span>일정을 다시 잡다</span></div>
+            <div class="abs word-card" style="left:18px;top:128px"><b class="en">push back</b><span>미루다</span></div>
+            <div class="abs word-card" style="left:18px;top:194px"><b class="en">works for</b><span>~에게 괜찮다</span></div>
+          </div>
+        </div>
+        <div class="step-text">
+          <h3 class="step-title"><span class="en">02</span>표현 연결하기</h3>
+          <p>상황과 딱 맞는 핵심 표현을 익혀요.</p>
+        </div>
+      </li>
+      <li class="how-step" data-reveal>
+        <div class="step-visual">
+          <div class="phone phone-md">
+            <span class="island is-dark" style="left:80px;top:14px"></span>
+            <p class="abs chat-sm" style="left:18px;top:62px">Can we reschedule?</p>
+            <p class="abs chat-sm is-me" style="left:38px;top:122px">Sure, Friday works.</p>
+            <div class="abs score-card" style="left:18px;top:188px">
+              <p class="score-label en">SPEAKING SCORE</p>
+              <p class="score-value en grad-text-2" data-count="92">92</p>
+            </div>
+          </div>
+        </div>
+        <div class="step-text">
+          <h3 class="step-title"><span class="en">03</span>실전에서 말하기</h3>
+          <p>배운 표현을 응용해 진짜 문장으로 말해요.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 AI Chat -->
+<section class="chat" aria-labelledby="chat-title">
+  <div class="frame">
+    <header class="sec-head is-center" data-reveal>
+      <p class="eyebrow-sm en">AI CHAT · FREE TALK</p>
+      <h2 id="chat-title" class="title-59">대화할수록 선명해지는,<br>상황에 딱 맞는 영어.</h2>
+      <p class="desc-19">상대방이 어떤 질문을 할지, 어떻게 대답해야 할지 걱정하지 마세요.<br>내가 원하는 주제로 AI와 자유롭게 대화를 주고받으며 영어로 소통하는 연습을 해보세요.</p>
+    </header>
+
+    <div class="chat-stage" data-reveal>
+      <img class="abs chat-orb" src="assets/chat-orb.svg" alt="" width="467" height="467" style="left:467px;top:70px">
+      <div class="abs chat-logo" aria-hidden="true"><img src="assets/logo-white-symbol.svg" alt="" width="39" height="39"><img src="assets/logo-white-wordmark.svg" alt="" width="176" height="45"></div>
+      <p class="chat-status">답변 보내는 중 <span class="dots"><i>·</i><i>·</i><i>·</i></span></p>
+      <div class="abs chat-topic" style="left:140px;top:105px">
+        <p class="chat-topic-label">FREE TALK 처음 만난 외국인 친구</p>
+        <p class="chat-topic-text">주말에 뭐 했어요?</p>
+      </div>
+      <p class="abs chat-bubble en" style="left:140px;top:292px">What did you get up to this weekend?</p>
+      <p class="abs chat-bubble en" style="left:910px;top:163px">I went hiking with my friends!</p>
+      <p class="abs chat-bubble en" style="left:933px;top:385px">The view was amazing</p>
+      <a href="#" class="abs chat-hint" style="left:163px;top:443px">
+        <img src="assets/icon-lightbulb.svg" alt="" width="24" height="24">막히면 표현 힌트 보기
+      </a>
+    </div>
+
+    <ul class="topic-list" data-reveal>
+      <li># 처음 만난 외국인 친구</li>
+      <li># 여행 계획</li>
+      <li># 주말 이야기</li>
+      <li># 취미</li>
+      <li># 회사 동료와 스몰토크</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 Relay -->
+<section class="relay" aria-labelledby="relay-title">
+  <div class="frame">
+    <img class="deco" src="assets/relay-blob-1.svg" alt="" style="left:-318px;top:342px;width:880px;height:880px">
+    <img class="deco" src="assets/relay-blob-2.svg" alt="" style="left:1200px;top:-535px;width:1250px;height:1250px">
+
+    <div class="relay-row">
+      <div class="relay-left">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow-sm en" style="color:#afcbff">RELAY</p>
+          <p class="sub-30" style="color:#afcbff">헷갈렸던 표현은 다시,</p>
+          <h2 id="relay-title" class="relay-title">새로운 표현은<br>하나 더.</h2>
+          <p class="relay-desc">한 번 틀렸다고 끝나는 건 아니에요.<br>헷갈렸던 단어와 문장은 다시 풀어보고, 새로운 표현도 함께 익혀요.</p>
+        </header>
+        <div class="review-card" data-reveal>
+          <span class="abs review-chip" style="left:27px;top:27px">가/A</span>
+          <img class="abs" src="assets/icon-bookmark.svg" alt="" width="24" height="24" style="left:387px;top:31px">
+          <p class="abs en t-bold" style="left:27px;top:95px;font-size:28px;color:#fff">Could you send over</p>
+          <div class="abs review-input" style="left:27px;top:149px"><span class="review-typed en"></span><span class="caret-line"></span></div>
+          <p class="abs" style="left:27px;top:221px;font-size:15px;color:rgba(255,255,255,.78)">[서류]를 보내주시겠어요?</p>
+          <p class="abs review-feedback" aria-hidden="true" style="right:27px;top:221px"></p>
+          <span class="abs" style="left:27px;top:269px;width:384px;height:1px;background:rgba(255,255,255,.12)"></span>
+          <p class="abs en t-semi" style="left:27px;top:289px;font-size:14px;color:#afcbff">3 / 10</p>
+          <p class="abs t-semi" style="left:329px;top:289px;font-size:14px;color:rgba(255,255,255,.78)">넘어가기 &nbsp;→</p>
+        </div>
+      </div>
+
+      <div class="relay-right">
+        <p class="relay-right-title" data-reveal>하루 15분, 이렇게 쌓여요</p>
+        <div class="pill-wrap"><div class="pill-row is-white" data-pill style="--r:2deg">
+          <span class="pill-icon" style="background:var(--blue)"><img src="assets/relay-icon-1.svg" alt="" width="26" height="26"></span>상황 카드 1장
+        </div></div>
+        <div class="pill-wrap is-indent"><div class="pill-row is-blue" data-pill style="--r:-2deg">
+          <span class="pill-icon" style="background:#f5f6f8"><img src="assets/relay-icon-2.svg" alt="" width="26" height="26"></span>Key Sentence 3개
+        </div></div>
+        <div class="pill-wrap"><div class="pill-row is-grad" data-pill style="--r:2deg">
+          <span class="pill-icon" style="background:#fff"><img src="assets/relay-icon-3.svg" alt="" width="30" height="30"></span>AI 대화 10턴
+        </div></div>
+        <div class="pill-wrap is-indent is-short"><div class="pill-row is-gray" data-pill style="--r:-1deg">
+          <span class="pill-icon" style="background:var(--blue)"><img src="assets/relay-icon-4.svg" alt="" width="26" height="26"></span>막힘 없는 첫 마디
+        </div></div>
+        <p class="relay-note">* 학습량은 사용자 설정에 따라 달라요</p>
+
+        <span class="flow-arrow" style="left:481px;top:132px;width:73px;height:81px"><img src="assets/flow-arrow-1.svg" alt="" style="transform:rotate(-17.92deg)"></span>
+        <span class="flow-arrow" style="left:435px;top:276px;width:67px;height:77px"><img src="assets/flow-arrow-2.svg" alt="" style="transform:rotate(11.6deg)"></span>
+        <span class="flow-arrow" style="left:25px;top:393px;width:79px;height:85px"><img src="assets/flow-arrow-3.svg" alt="" style="transform:rotate(152.69deg) scaleY(-1)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Guided Chat -->
+<section class="guided" aria-labelledby="guided-title">
+  <div class="frame">
+    <img class="deco" src="assets/guided-blob-1.svg" alt="" style="left:1330px;top:638px;width:880px;height:880px">
+    <img class="deco" src="assets/guided-blob-2.svg" alt="" style="left:-330px;top:172px;width:1034px;height:1034px">
+
+    <div class="guided-left" data-reveal>
+      <header class="sec-head">
+        <p class="eyebrow-sm en">GUIDED CHAT</p>
+        <p class="sub-30">실전에서 마주할 대화,</p>
+        <h2 id="guided-title" class="title-59">미리<br>말해봐요.</h2>
+        <p class="desc-18">상황에 맞는 표현을 먼저 떠올리고,<br>직접 말하며 핵심 표현을 익혀<br>실전에서 자연스럽게 말하는 감각을 키워요.</p>
+      </header>
+      <div class="btn-float"><a href="#" class="btn btn-pill">가이드챗 체험하기 <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <ol class="stepper">
+      <li class="stepper-card" data-reveal>
+        <div class="stepper-tx">
+          <p class="stepper-label en">STEP 01</p>
+          <h3>준비하기</h3>
+          <p class="stepper-desc">상황에 맞는 영어를 스스로 먼저 떠올려요.</p>
+          <span class="stepper-pill">💭 먼저 떠올려 보세요 · 정답보다 내 생각이 먼저</span>
+        </div>
+        <div class="stepper-visual"><div class="stepper-bg" style="background:#eceff6">
+          <div class="phone phone-sm">
+            <span class="island" style="left:63px;top:11px"></span>
+            <p class="abs en t-bold" style="left:14px;top:46px;font-size:11px;letter-spacing:1.54px;color:var(--blue-text)">TASK</p>
+            <p class="abs t-bold" style="left:14px;top:62px;font-size:14px;line-height:1.4">이 상황에서<br>뭐라고 말할까요?</p>
+            <span class="abs" style="left:14px;top:110px;width:176px;height:72px;border-radius:13px;background:var(--soft)"></span>
+            <p class="abs t-semi" style="left:27px;top:138px;font-size:11px;color:var(--caption)">💭 먼저 떠올려 보세요</p>
+            <img class="abs" src="assets/guided-mic-bg.svg" alt="" width="56" height="56" style="left:74px;top:237px">
+            <img class="abs" src="assets/guided-mic.svg" alt="" width="22" height="22" style="left:91px;top:254px">
+          </div>
+        </div></div>
+      </li>
+      <li class="stepper-card" data-reveal>
+        <div class="stepper-tx">
+          <p class="stepper-label en">STEP 02</p>
+          <h3>표현 연결하기</h3>
+          <p class="stepper-desc">상황과 딱 맞는 핵심 표현을 익혀요.</p>
+          <span class="stepper-pill">reschedule · push back · works for</span>
+        </div>
+        <div class="stepper-visual"><div class="stepper-bg is-grad">
+          <div class="phone phone-sm">
+            <span class="island" style="left:63px;top:11px"></span>
+            <div class="abs word-card-sm is-active" style="left:14px;top:49px"><b class="en">reschedule</b><span>일정을 다시 잡다</span></div>
+            <div class="abs word-card-sm" style="left:14px;top:102px"><b class="en">push back</b><span>미루다</span></div>
+            <div class="abs word-card-sm" style="left:14px;top:154px"><b class="en">works for</b><span>~에게 괜찮다</span></div>
+          </div>
+        </div></div>
+      </li>
+      <li class="stepper-card" data-reveal>
+        <div class="stepper-tx">
+          <p class="stepper-label en">STEP 03</p>
+          <h3>실전에서 말하기</h3>
+          <p class="stepper-desc">배운 표현을 응용해 진짜 문장으로 말해요.</p>
+          <span class="stepper-pill">SPEAKING SCORE 92 · 즉시 피드백</span>
+        </div>
+        <div class="stepper-visual"><div class="stepper-bg" style="background:var(--soft)">
+          <div class="phone phone-sm">
+            <span class="island" style="left:63px;top:11px"></span>
+            <p class="abs chat-xs" style="left:14px;top:49px">Can we reschedule?</p>
+            <p class="abs chat-xs is-me" style="left:30px;top:97px">Sure, Friday works.</p>
+            <div class="abs score-card-sm" style="left:14px;top:150px">
+              <p class="en">SPEAKING SCORE</p>
+              <p class="en grad-text" data-count="92">92</p>
+            </div>
+          </div>
+        </div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 03-B Review highlight -->
+<section class="review" aria-labelledby="review-title">
+  <div class="frame">
+    <!-- 기울어진 기능 카드 (main.js가 복제해 좌→우로 흘려 보냅니다) -->
+    <div class="feature-track" aria-hidden="true"><div class="feature-set">
+    <div class="feature-wrap" style="left:-164px;top:1095px;width:561px;height:472px" data-feature>
+      <div class="feature-card" style="transform:rotate(6deg);background:linear-gradient(155.6deg,#3ee6c1 16.4%,#2f6bff 148.9%);padding:237px 0 0 68px;color:rgba(255,255,255,.85)">
+        <img src="assets/watermark-1.svg" alt="" width="420" height="420">상황별<br>대화 시나리오
+      </div>
+    </div>
+    <div class="feature-wrap" style="left:300px;top:1155px;width:520px;height:420px" data-feature>
+      <div class="feature-card" style="background:#36c1c6;padding:238px 0 0 48px">
+        <img src="assets/watermark-2.svg" alt="" width="420" height="420">레벨별<br>맞춤 코스
+      </div>
+    </div>
+    <div class="feature-wrap" style="left:702px;top:1085px;width:573px;height:488px" data-feature>
+      <div class="feature-card" style="transform:rotate(8deg);background:#8ecff5;padding:236px 0 0 74px">
+        <img src="assets/watermark-3.svg" alt="" width="420" height="420">실시간<br>문장 교정
+      </div>
+    </div>
+    <div class="feature-wrap" style="left:1156px;top:1125px;width:561px;height:472px" data-feature>
+      <div class="feature-card" style="transform:rotate(6deg);background:#8a9cff;padding:237px 0 0 68px">
+        <img src="assets/watermark-4.svg" alt="" width="420" height="420">AI<br>프리토킹
+      </div>
+    </div>
+    <div class="feature-wrap" style="left:1620px;top:1115px;width:548px;height:455px" data-feature>
+      <div class="feature-card" style="transform:rotate(-4deg);background:linear-gradient(141.7deg,#2f6bff 16.7%,#3ee6c1 84%);padding:238px 0 0 35px">
+        <img src="assets/watermark-5.svg" alt="" width="420" height="420">반복 학습<br>복습 알림
+      </div>
+    </div>
+    </div></div>
+    <div class="feature-fade" aria-hidden="true"></div>
+
+    <!-- 리뷰 필 -->
+    <div class="review-pill">
+      <div class="review-title-row">
+        <h2 id="review-title" class="title-59">문장보다 먼저,<br>상황에 반응하는 영어</h2>
+        <p class="review-lead">실제 대화는 문장이 아닌 상황에서 시작하니까.<br>상황에 맞는 한마디부터 다양한 대화까지.</p>
+      </div>
+      <img class="abs review-photo" src="assets/review-photo.webp" alt="회의실에서 대화하는 사람들" width="735" height="390" loading="lazy" style="left:147px;top:377px">
+      <p class="abs review-tag" style="left:118px;top:345px">새로운 의견을 제안하고 싶을 때</p>
+      <span class="abs review-line" style="left:581px;top:854px"></span>
+      <div class="abs key-bubble" style="left:799px;top:377px">
+        <p class="key-label">KEY SENTENCE</p>
+        <p class="key-sentence"><span style="color:#9af5dd">Why don't we</span> try<br>a different approach?</p>
+        <p class="key-ko">다른 방식으로 접근해 보는 건 어때요?</p>
+        <img class="abs" src="assets/bubble-tail.svg" alt="" width="81" height="54" style="left:507px;top:336px">
+      </div>
+      <p class="abs review-grad" style="left:230px;top:826px">상황으로 기억하고</p>
+      <p class="abs review-grad" style="left:1054px;top:826px">핵심 문장을 연결하고</p>
+    </div>
+
+    <!-- 활용 CTA -->
+    <p class="abs label-chip" style="left:697px;top:1861px" data-reveal>말하는 시간에 집중한 AI 영어 앱, LangON</p>
+    <p class="abs review-big" style="top:1951px" data-reveal>다양한 상황에서<br>활용해요</p>
+    <a href="#" class="abs review-cta" style="top:2263px" data-reveal>지금 7일 무료 체험 시작하기 &nbsp;→</a>
+    <div class="abs logo-white" style="left:859px;top:2327px" data-reveal>
+      <img src="assets/logo-white-symbol.svg" alt="" width="39" height="39">
+      <img src="assets/logo-white-wordmark.svg" alt="LangON" width="176" height="45" style="margin-top:6px">
+    </div>
+
+    <!-- 타일 모음 -->
+    <img class="abs sparkle" src="assets/sparkle-1.svg" alt="" width="134" height="134" style="left:219px;top:2462px">
+    <img class="abs sparkle" src="assets/sparkle-2.svg" alt="" width="72" height="72" style="left:1555px;top:2871px">
+
+    <div class="tile-wrap" style="left:392px;top:2509px;width:336px;height:320px" data-tile>
+      <img class="tile-photo" src="assets/tile-photo-1.webp" alt="카페에서 대화하는 사람" width="336" height="320" loading="lazy">
+    </div>
+    <div class="tile-wrap" style="left:722px;top:2664px;width:352px;height:352px" data-tile>
+      <div class="glass-tile" style="transform:rotate(6deg)">
+        <img src="assets/tile-icon-chat.svg" alt="" width="150" height="150">AI 자유대화
+      </div>
+    </div>
+    <div class="tile-wrap" style="left:1170px;top:2462px;width:335px;height:335px" data-tile>
+      <div class="phrase-tile" style="transform:rotate(-2.79deg)">
+        <p class="phrase-when">업무를 제안할 때</p>
+        <p class="phrase-en">Why don't we<br>start with this<br>project?</p>
+        <p class="phrase-ko">이 프로젝트부터 시작할까요?</p>
+      </div>
+    </div>
+    <p class="abs tile-copy" style="left:847px;top:3105px" data-reveal>지금 내 레벨에서<br>무엇부터 하면 좋을지<br>바로 알 수 있어요</p>
+    <div class="tile-wrap" style="left:405px;top:2961px;width:344px;height:344px" data-tile>
+      <div class="phrase-tile" style="transform:rotate(4.56deg)">
+        <p class="phrase-when">업무를 제안할 때</p>
+        <p class="phrase-en">Why don't we<br>start with this<br>project?</p>
+        <p class="phrase-ko">이 프로젝트부터 시작할까요?</p>
+      </div>
+    </div>
+    <div class="tile-wrap" style="left:1167px;top:2924px;width:361px;height:361px" data-tile>
+      <div class="glass-tile" style="transform:rotate(8deg)">
+        <img src="assets/tile-icon-review.svg" alt="" width="150" height="150">복습 알림
+      </div>
+    </div>
+    <div class="tile-wrap" style="left:1128px;top:3332px;width:389px;height:376px" data-tile>
+      <div class="tile-photo-crop" style="transform:rotate(10.58deg)">
+        <img src="assets/tile-photo-2.webp" alt="시험장에서 답안을 작성하는 응시자" loading="lazy">
+      </div>
+    </div>
+    <div class="tile-wrap" style="left:725px;top:3347px;width:361px;height:361px" data-tile>
+      <div class="glass-tile" style="transform:rotate(-8deg)">
+        <img src="assets/tile-icon-level.svg" alt="" width="150" height="150">레벨 진단
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Domain -->
+<section class="domain" id="domain" aria-labelledby="domain-title">
+  <div class="frame">
+    <div class="capsules" aria-hidden="true"><div class="capsules-track"><div class="capsule-set">
+      <span class="capsule" style="left:-60px;top:140px;width:160px;height:340px;border-radius:80px;background:var(--blue)"></span>
+      <span class="capsule" style="left:110px;top:120px;width:320px;height:340px;border-radius:160px">
+        <img src="assets/capsule-meeting.webp" alt="" class="cover">
+        <span class="crop" style="inset:-11.47% 0 -22.65% 0"><img src="assets/capsule-crop-meeting.webp" alt="" style="height:100%;left:-56.73%;width:213.46%"></span>
+      </span>
+      <span class="capsule" style="left:440px;top:90px;width:110px;height:380px;border-radius:55px;background:var(--mint)"></span>
+      <span class="capsule" style="left:560px;top:230px;width:100px;height:120px;border-radius:50px;background:#33b8f0"></span>
+      <span class="capsule" style="left:670px;top:120px;width:300px;height:300px;border-radius:150px">
+        <img src="assets/capsule-cafe.webp" alt="" class="cover">
+        <span class="crop is-center" style="inset:-14% -33.43% -38.57% -29.36%"><span class="crop-rot" style="width:460px;height:427px;transform:rotate(-4deg)"><img src="assets/capsule-crop-cafe.webp" alt="" style="height:100%;left:-5.54%;width:139.22%"></span></span>
+      </span>
+      <span class="capsule" style="left:990px;top:-40px;width:400px;height:500px;border-radius:200px">
+        <img src="assets/capsule-airport.webp" alt="" class="cover">
+        <span class="crop" style="inset:-6.8% -24.5% -34% -82.5%"><img src="assets/capsule-crop-airport.webp" alt="" style="height:99.97%;left:0;width:99.98%"></span>
+      </span>
+      <span class="capsule" style="left:1410px;top:-20px;width:200px;height:520px;border-radius:100px;background:var(--blue)"></span>
+      <span class="capsule" style="left:1630px;top:160px;width:90px;height:140px;border-radius:45px;background:var(--lime)"></span>
+      <span class="capsule" style="left:1740px;top:40px;width:140px;height:420px;border-radius:70px;background:#8fd3ff"></span>
+      <span class="capsule" style="left:1900px;top:200px;width:140px;height:300px;border-radius:70px;background:var(--mint)"></span>
+    </div></div></div>
+
+    <header class="sec-head is-center" data-reveal>
+      <p class="eyebrow-sm en">FOR EVERY MOMENT</p>
+      <p class="sub-30">영어가 필요한 순간은</p>
+      <h2 id="domain-title" class="domain-title">모두 다르니까.</h2>
+      <p class="desc-18">가벼운 일상 대화도, 중요한 업무도, 새로운 도전도. 지금 나에게 필요한 영어부터 시작해요.</p>
+    </header>
+
+    <div class="domain-cards">
+      <article class="domain-card">
+        <div class="domain-badge"><img src="assets/badge-daily.svg" alt="" style="left:-35px;top:-9px;width:198px;height:193px"><span class="en" style="top:35px">D</span></div>
+        <p class="domain-label en">DAILY</p>
+        <h3>일상 영어</h3>
+        <p class="domain-desc">가벼운 인사부터 일상의 다양한 대화까지.</p>
+        <div class="domain-example">
+          <p>처음 만난 사람과 자연스럽게 대화하기</p>
+          <p class="en">What have you been up to lately?</p>
+        </div>
+        <ul class="tags" style="width:312px"><li>#외국인 친구</li><li>#여행</li><li>#운동</li><li>#병원</li><li>#아이 학교</li><li>#스몰토크</li><li>#마트</li><li>#은행</li><li>#외식</li><li>#데이트</li></ul>
+      </article>
+      <article class="domain-card">
+        <div class="domain-badge"><img src="assets/badge-business.svg" alt="" style="left:-28px;top:-10px;width:185px;height:196px"><span class="en" style="top:31px">B</span></div>
+        <p class="domain-label en">BUSINESS</p>
+        <h3>비즈니스 영어</h3>
+        <p class="domain-desc">일상적 업무 소통부터 중요한 비즈니스 미팅까지.</p>
+        <div class="domain-example">
+          <p>아이디어 제안하고 의견 나누기</p>
+          <p class="en">I’d like to share my thoughts on this.</p>
+        </div>
+        <ul class="tags" style="width:332px"><li>#미팅</li><li>#일정 조율</li><li>#성과 평가</li><li>#피드백 주고받기</li><li>#문제 해결</li><li>#프로젝트 관리</li><li>#마케팅</li><li>#영업</li><li>#협상</li></ul>
+      </article>
+      <article class="domain-card">
+        <div class="domain-badge"><img src="assets/badge-test.svg" alt="" style="left:-27px;top:-18px;width:182px;height:195px"><span class="en" style="top:22px">S</span></div>
+        <p class="domain-label en">TEST PREP</p>
+        <h3>영어 평가 대비</h3>
+        <p class="domain-desc">듣기, 요약, 어휘 등 영어 평가에 필요한 표현과 역량까지.</p>
+        <div class="domain-example">
+          <p>핵심 내용 듣고 요약하기</p>
+          <p class="en">The speaker’s main idea is…</p>
+        </div>
+        <ul class="tags" style="width:312px"><li>#S.P.A</li><li>#Listening &amp; Summary</li><li>#Vocab</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 02-3 Service -->
+<section class="service" aria-labelledby="service-title">
+  <div class="frame">
+    <img class="deco service-wave" src="assets/service-wave.svg" alt="" style="left:1024px;top:-317px;width:1213px;height:1283px">
+    <div class="service-content">
+      <div class="logo-white">
+        <img src="assets/service-logo-symbol.svg" alt="" width="47" height="47">
+        <img src="assets/service-logo-wordmark.svg" alt="LangON" width="211" height="54" style="margin-top:6px">
+      </div>
+      <h2 id="service-title" class="service-title">어떻게 말할지보다,<br>무엇을 말할지.</h2>
+      <p class="service-sub">BEYOND ENGLISH</p>
+      <p class="service-desc">표현에 대한 고민을 줄이고, 대화에 집중해 보세요.<br>상황에 맞는 한마디부터 자유로운 대화까지 LangON이 함께해요.</p>
+      <a href="#top" class="btn service-btn">LangON 시작하기 <span class="en" aria-hidden="true">›</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo logo-sm">
+        <img src="assets/footer-symbol.svg" alt="" width="25" height="26">
+        <img src="assets/footer-wordmark.svg" alt="LangON" width="124" height="32">
+      </div>
+      <p>(주)에스피이피센터 &nbsp;| &nbsp;Value Beyond Language Fluency<br>© 2027 SPEP. All rights reserved.</p>
+    </div>
+    <nav class="footer-nav" aria-label="하단 메뉴">
+      <a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">고객센터</a><a href="#">비즈니스 문의</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

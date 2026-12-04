@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1213.04" height="1283.21" viewBox="0 0 1213.04 1283.21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BI Key Visual wave" opacity="0.75">
+<path id="Vector" d="M897.891 7.03061L258.072 145.885C131.477 174.008 28.8321 277.709 4.8817 414.806C-25.9117 597.602 92.1297 771.61 270.047 803.248L398.353 829.613C246.097 681.97 324.791 676.697 735.37 588.814L1007.38 529.054C1147.66 499.174 1236.62 356.804 1207.54 212.676C1180.16 86.125 1072.39 0 952.634 0C935.527 0 916.709 3.5153 897.891 7.03061Z" fill="url(#paint0_linear_0_33)"/>
+<path id="Vector_2" d="M969.688 661.064L735.316 589C324.737 676.883 85.2325 724.339 398.299 829.799L523.183 856.163C894.415 810.464 1145.89 778.827 969.688 661.064Z" fill="white"/>
+<path id="Vector_3" d="M444.181 863.13L137.957 929.921C54.1304 947.498 1.09724 1033.62 18.2047 1119.75C37.0229 1205.87 119.139 1262.12 202.965 1242.78L625.52 1151.39L936.876 1283.21L894.107 1093.38L976.223 1074.05C1054.92 1056.47 1119.93 993.197 1135.32 905.314C1154.14 791.066 1080.58 682.092 969.38 661C1095.98 755.913 883.843 766.459 444.181 863.13Z" fill="url(#paint1_linear_0_33)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_33" x1="-80.6555" y1="602.875" x2="1260.33" y2="246.914" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.3" stop-color="white" stop-opacity="0.5"/>
+<stop offset="1" stop-color="white" stop-opacity="0.3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_33" x1="59.2627" y1="1212.9" x2="1121.8" y2="942.244" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.3"/>
+<stop offset="0.6" stop-color="white" stop-opacity="0.5"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

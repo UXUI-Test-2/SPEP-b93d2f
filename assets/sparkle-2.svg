@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lime sparkle">
+<path id="Vector" d="M36.4 4L43.6 29.2L68.8 36.4L43.6 43.6L36.4 68.8L29.2 43.6L4 36.4L29.2 29.2L36.4 4Z" fill="url(#paint0_linear_0_38)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_38" x1="-7.60156" y1="-6.09961" x2="56.8984" y2="59.9004" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2F6BFF"/>
+<stop offset="1" stop-color="#3EE6C1"/>
+</linearGradient>
+</defs>
+</svg>
